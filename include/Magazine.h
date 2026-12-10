@@ -5,7 +5,9 @@
 
 class Magazine : public LibraryItem {
 public:
-    Magazine(const string& title, const string& author, const string& itemID);
+    Magazine(const std::string& title,
+             const std::string& author,
+             const std::string& itemID);
 
     void displayInfo() const override;
     bool isBorrowable() const override;

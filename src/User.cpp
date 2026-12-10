@@ -1,46 +1,51 @@
-#include "../include/User.h"
-using namespace std;
+#include "User.h"
 
-User::User(const string& userID, const string& name)
-    : userID(userID), name(name) {}
+#include <algorithm>
+#include <iostream>
 
-string User::getID() const { return userID; }
+User::User(const std::string& id, const std::string& userName)
+    : userID(id), name(userName) {}
 
-string User::getName() const { return name; }
+const std::string& User::getID() const {
+    return userID;
+}
+
+const std::string& User::getName() const {
+    return name;
+}
 
 void User::displayInfo() const {
-    cout << *this << endl;
+    std::cout << *this << '\n';
 }
 
-void User::borrowItem(const string& itemID) {
-    borrowedItems.push_back(itemID);
-}
-
-void User::returnItem(const string& itemID) {
-    for (auto it = borrowedItems.begin(); it != borrowedItems.end(); ++it) {
-        if (*it == itemID) {
-            borrowedItems.erase(it);
-            break;
-        }
+void User::borrowItem(const std::string& itemID) {
+    if (!hasBorrowed(itemID)) {
+        borrowedItems.push_back(itemID);
     }
 }
 
-bool User::hasBorrowed(const string& itemID) const {
-    for (const string& item : borrowedItems) {
-        if (item == itemID) return true;
+void User::returnItem(const std::string& itemID) {
+    const auto item = std::find(borrowedItems.begin(), borrowedItems.end(), itemID);
+    if (item != borrowedItems.end()) {
+        borrowedItems.erase(item);
     }
-    return false;
 }
 
-ostream& operator<<(ostream& os, const User& user) {
-    os << "User: " << user.name << " [ID: " << user.userID << "]\n";
+bool User::hasBorrowed(const std::string& itemID) const {
+    return std::find(borrowedItems.begin(), borrowedItems.end(), itemID) != borrowedItems.end();
+}
+
+std::ostream& operator<<(std::ostream& output, const User& user) {
+    output << "User: " << user.name << " [ID: " << user.userID << "]\n";
+
     if (user.borrowedItems.empty()) {
-        os << "  No borrowed items.";
+        output << "  No borrowed items.";
     } else {
-        os << "  Borrowed items: ";
-        for (const string& item : user.borrowedItems) {
-            os << item << " ";
+        output << "  Borrowed items: ";
+        for (const std::string& item : user.borrowedItems) {
+            output << item << ' ';
         }
     }
-    return os;
+
+    return output;
 }

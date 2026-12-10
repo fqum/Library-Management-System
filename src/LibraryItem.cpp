@@ -1,4 +1,0 @@
-
-
-#include "../include/LibraryItem.h"
-

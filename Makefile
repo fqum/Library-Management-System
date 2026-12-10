@@ -1,23 +1,18 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall
+CXXFLAGS = -std=c++17 -Wall -Wextra -pedantic
 INCLUDES = -Iinclude
-
-SRC = src/Book.cpp \
-      src/Magazine.cpp \
-      src/User.cpp \
-      src/LibrarySystem.cpp \
-      src/LibraryException.cpp
-
+SOURCES = $(wildcard src/*.cpp)
 TARGET = library_system
-MAIN = main.cpp
 
 all: $(TARGET)
 
-$(TARGET): $(SRC) $(MAIN)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) -o $(TARGET) $(SRC) $(MAIN)
+$(TARGET): $(SOURCES)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) $(SOURCES) -o $(TARGET)
 
 run: $(TARGET)
 	./$(TARGET)
 
 clean:
-	rm -f $(TARGET) *.o logs/transactions.txt
+	rm -f $(TARGET)
+
+.PHONY: all run clean

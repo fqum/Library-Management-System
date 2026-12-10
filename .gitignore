@@ -1,0 +1,13 @@
+# Compiled program
+library_system
+
+# Build files
+*.o
+*.obj
+
+# Runtime logs
+logs/
+
+# Editor and operating system files
+.vscode/
+.DS_Store
