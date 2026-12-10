@@ -2,23 +2,24 @@
 #define LIBRARY_ITEM_H
 
 #include <string>
-using namespace std;
 
 class LibraryItem {
 protected:
-    string title;
-    string author;
-    string itemID;
+    std::string title;
+    std::string author;
+    std::string itemID;
 
 public:
-    LibraryItem(const string& title, const string& author, const string& itemID)
-        : title(title), author(author), itemID(itemID) {}
+    LibraryItem(const std::string& itemTitle,
+                const std::string& itemAuthor,
+                const std::string& id)
+        : title(itemTitle), author(itemAuthor), itemID(id) {}
 
-    virtual ~LibraryItem() {}
+    virtual ~LibraryItem() = default;
 
-    string getID() const { return itemID; }
-    string getTitle() const { return title; }
-    string getAuthor() const { return author; }
+    const std::string& getID() const { return itemID; }
+    const std::string& getTitle() const { return title; }
+    const std::string& getAuthor() const { return author; }
 
     virtual void displayInfo() const = 0;
     virtual bool isBorrowable() const = 0;

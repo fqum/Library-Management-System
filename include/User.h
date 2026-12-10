@@ -1,30 +1,29 @@
 #ifndef USER_H
 #define USER_H
 
+#include <iosfwd>
 #include <string>
 #include <vector>
-#include <iostream>
-using namespace std;
 
 class User {
-private:
-    string userID;
-    string name;
-    vector<string> borrowedItems;
-
 public:
     User() = default;
-    User(const string& userID, const string& name);
+    User(const std::string& id, const std::string& userName);
 
-    string getID() const;
-    string getName() const;
+    const std::string& getID() const;
+    const std::string& getName() const;
+
     void displayInfo() const;
+    void borrowItem(const std::string& itemID);
+    void returnItem(const std::string& itemID);
+    bool hasBorrowed(const std::string& itemID) const;
 
-    void borrowItem(const string& itemID);
-    void returnItem(const string& itemID);
-    bool hasBorrowed(const string& itemID) const;
+    friend std::ostream& operator<<(std::ostream& output, const User& user);
 
-    friend ostream& operator<<(ostream& os, const User& user);
+private:
+    std::string userID;
+    std::string name;
+    std::vector<std::string> borrowedItems;
 };
 
 #endif

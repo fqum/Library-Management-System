@@ -1,18 +1,15 @@
+#include "Magazine.h"
 
-#include "../include/Magazine.h"
 #include <iostream>
 
-using namespace std;
-
-Magazine::Magazine(const string& title, const string& author, const string& itemID)
-    : LibraryItem(title, author, itemID)
-{
-
-}
+Magazine::Magazine(const std::string& title,
+                   const std::string& author,
+                   const std::string& itemID)
+    : LibraryItem(title, author, itemID) {}
 
 void Magazine::displayInfo() const {
-    cout << "Magazine: " << title << " by " << author
-         << " [ID: " << itemID << "] - Not Borrowable" << endl;
+    std::cout << "Magazine: " << title << " by " << author
+              << " [ID: " << itemID << "] - Not Borrowable\n";
 }
 
 bool Magazine::isBorrowable() const {

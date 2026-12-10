@@ -1,50 +1,50 @@
-# Library Management System 
+# Library Management System
 
-##  Student Info
-- **Name:** Furas Mohammed Ahmed Al-qumairi
-- **Student ID:** 32220095
-- **Course:** Object-Oriented Programming (OOP)
-- **University:** Bahçeşehir University (Cyprus)
+A C++ console project built with Object-Oriented Programming (OOP). It manages books, magazines, library users, and book borrowing and returning.
 
----
+## Features
 
-##  Project Description
+- Add books and magazines.
+- Register library users.
+- Borrow and return books.
+- View library items and registered users.
+- Record successful operations in `logs/transactions.txt`.
 
-This is a basic Library Management System implemented in **C++** using Object-Oriented Programming principles.  
-The project allows users to:
-- Add books and magazines
-- Register library users
-- Borrow and return books
-- View all items and users
-- Log all transactions to a file (`logs/transactions.txt`)
+Magazines can be added to the library catalogue, but they cannot be borrowed.
 
----
+## Requirements
 
-## Structure
+- GCC or another C++17-compatible compiler
+- Make
 
+## Build and run
 
-LibrarySystemProject/
-│
-├── include/
-│ ├── Book.h
-│ ├── LibraryException.h
-│ ├── LibraryItem.h
-│ ├── LibrarySystem.h
-│ ├── Magazine.h
-│ └── User.h
-│
-├── src/
-│ ├── Book.cpp
-│ ├── LibraryException.cpp
-│ ├── LibraryItem.cpp
-│ ├── LibrarySystem.cpp
-│ ├── Magazine.cpp
-│ └── User.cpp
-│
-│
-├── logs/
-│ └── transactions.txt # (created at runtime)
+```bash
+make
+make run
+```
+
+To remove the compiled program:
+
+```bash
+make clean
+```
+
+## Project structure
+
+```text
+.
+├── include/       Header files (.h)
+├── src/           Source files (.cpp)
+├── logs/          Transaction log (created when the program runs)
 ├── Makefile
-└── README.md 
-└── main.cpp
+├── README.md
+└── LibraryProject_File_Explanations.docx
+```
+
+## Notes
+
+The catalogue, user registrations, and borrowing status are kept in memory while the program is running. They reset when the program closes. The transaction log is saved to a file and remains available after closing the program.
+
+The project is a console-based coursework example. It does not use a database or user passwords.
 

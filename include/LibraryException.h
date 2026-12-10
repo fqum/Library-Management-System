@@ -3,11 +3,11 @@
 
 #include <stdexcept>
 #include <string>
-using namespace std;
 
-class LibraryException : public runtime_error {
+class LibraryException : public std::runtime_error {
 public:
-    LibraryException(const string& message) : runtime_error(message) {}
+    explicit LibraryException(const std::string& message)
+        : std::runtime_error(message) {}
 };
 
 #endif
