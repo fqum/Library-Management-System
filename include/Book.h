@@ -18,6 +18,8 @@ public:
     void borrow();
     void returnBook();
 
+    friend std::ostream& operator<<(std::ostream& output, const Book& book);
+
 private:
     bool borrowed;
 };

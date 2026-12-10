@@ -2,6 +2,7 @@
 #include "LibrarySystem.h"
 
 #include <chrono>
+#include <cstdlib>
 #include <ctime>
 #include <filesystem>
 #include <fstream>
