@@ -1,0 +1,23 @@
+name: Build and Check
+
+on:
+  push:
+    branches: [main, "community/**"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make
+      - name: Check book borrowing and returning
+        shell: bash
+        run: |
+          output=$(printf '1\nbook-1\nTest Book\nTest Author\n3\nuser-1\nFirst User\n3\nuser-2\nSecond User\n4\nuser-1\nbook-1\n5\nuser-2\nbook-1\n5\nuser-1\nbook-1\n6\n8\n' | ./library_system)
+          echo "$output"
+          echo "$output" | grep -q "Book borrowed successfully."
+          echo "$output" | grep -q "This user has not borrowed this book."
+          echo "$output" | grep -q "Book returned successfully."
+          echo "$output" | grep -q "Status: Available"
